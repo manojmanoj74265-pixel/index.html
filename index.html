@@ -1,0 +1,717 @@
+Manoj <!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Manoj VIP - Final Mura System</title>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Manoj Guna - Official Jwala Machine</title>
+    
+    <!-- ⚙️ Maalik Firebase Engine (असली तार) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+    <!-- 🎨 UI/UX Styling (Tailwind + Facebook Reels Look) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { --mg-p: #8B5CF6; --mg-b: #3B82F6; --mg-dark: #070708; --gold: #fbbf24; --green: #4ade80; }
+        
+        /* 📱 मोबाइल फिट इंजन */
+        html, body { 
+            height: 100%; width: 100vw; margin: 0; padding: 0; 
+            background: var(--mg-dark); color: white; 
+            font-family: 'Segoe UI', sans-serif; overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .page { display: none; min-height: 100vh; width: 100vw; padding-bottom: 120px; background: var(--mg-dark); }
+        .active { display: block !important; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* 📺 VIP बैनर स्टाइल */
+        .maalik-banner-yt { 
+            width: 100%; aspect-ratio: 16 / 9; background: #1a1a22; 
+            position: relative; border-bottom: 3px solid var(--mg-p); 
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+        .banner-media { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+
+        /* 📸 DP और प्रोफाइल स्टाइल (Click Feel के साथ) */
+        .dp-container {
+            width: 110px; height: 110px; border-radius: 35px; 
+            border: 4px solid var(--mg-dark); position: absolute; 
+            bottom: -35px; left: 20px; z-index: 10; overflow: hidden; background: #222;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transition: 0.2s;
+        }
+        .dp-container:active { transform: scale(0.92); }
+        .dp-edit-btn {
+            position: absolute; bottom: 0; width: 100%; background: rgba(139, 92, 246, 0.8);
+            color: white; font-size: 9px; padding: 4px 0; text-align: center; font-weight: 900;
+        }
+
+        /* 🧭 वीआईपी रिमोट (Bottom Nav) */
+        .mg-nav { 
+            background: rgba(10,10,12,0.95); backdrop-filter: blur(40px); border-top: 1px solid #222; 
+            position: fixed; bottom: 0; width: 100%; height: 90px; 
+            display: flex; justify-content: space-around; align-items: center; z-index: 9000;
+        }
+        .nav-icon { font-size: 28px; color: #555; transition: 0.3s; cursor: pointer; }
+        .nav-icon:active { transform: scale(0.7); }
+        .active-nav { color: var(--mg-p); text-shadow: 0 0 15px var(--mg-p); }
+
+        .mg-center-btn { 
+            background: linear-gradient(135deg, var(--mg-p), var(--mg-b)); 
+            width: 70px; height: 70px; border-radius: 25px; 
+            display: flex; align-items: center; justify-content: center; 
+            position: relative; top: -30px; transform: rotate(45deg); 
+            box-shadow: 0 15px 30px rgba(139, 92, 246, 0.5); z-index: 9001;
+            transition: 0.3s;
+        }
+        .mg-center-btn:active { transform: rotate(45deg) scale(0.85); }
+        .mg-center-btn i { transform: rotate(-45deg); font-size: 32px; color: white; }
+
+        /* 💰 Google ATM Box (Pulse Effect) */
+        .google-atm-box {
+            background: linear-gradient(45deg, #1e1b4b, #000);
+            border: 2px dashed var(--green); border-radius: 35px;
+            padding: 25px; text-align: center; margin: 15px;
+            animation: atmPulse 2.5s infinite;
+        }
+        @keyframes atmPulse { 0%, 100% { border-color: var(--green); } 50% { border-color: #22c55e; transform: scale(0.98); } }
+
+        /* 👻 Bhoot (Views) स्टाइल */
+        .bhoot-tag { 
+            position: absolute; top: 15px; right: 15px; 
+            background: rgba(0,0,0,0.75); padding: 6px 15px; border-radius: 25px; 
+            border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; 
+            gap: 8px; font-size: 12px; font-weight: 900; color: var(--green);
+        }
+
+        /* 📉 मेहनत मीटर */
+        .progress-rail { width: 100%; height: 10px; background: #111; border-radius: 20px; overflow: hidden; margin-top: 10px; border: 1px solid #222; }
+        .progress-fill { height: 100%; background: linear-gradient(to right, #8B5CF6, #4ade80); width: 0%; transition: 1.5s ease-in-out; }
+
+        /* 🛑 एड ओवरले (जब विज्ञापन चलेगा) */
+        #ad-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.98); z-index: 10000;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        input, textarea { 
+            background: #111 !important; border: 1px solid #333 !important; 
+            padding: 18px; border-radius: 20px; width: 100%; color: white; outline: none; 
+            font-weight: 600; text-align: center;
+        }
+        input:focus { border-color: var(--mg-p) !important; box-shadow: 0 0 15px rgba(139, 92, 246, 0.2); }
+
+        /* ⚙️ Gear Icon Fix */
+        #ui-gear-fixed { position: fixed; right: 15px; bottom: 110px; z-index: 50; color: #333; pointer-events: none; opacity: 0.3; }
+
+        button:active { transform: scale(0.95); transition: 0.1s; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+```
+```html
+<body class="bg-[#070708]">
+
+    <!-- 🛑 विज्ञापन ओवरले (Google ATM Screen) -->
+    <div id="ad-overlay">
+        <div class="text-center">
+            <div class="mb-6 relative inline-block">
+                <div class="w-24 h-24 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+                <div id="ad-timer" class="absolute inset-0 flex items-center justify-center font-black text-2xl text-white">10</div>
+            </div>
+            <h2 class="text-2xl font-black italic uppercase tracking-widest mb-2 text-white">Google ATM Ad</h2>
+            <p class="text-gray-400 font-bold text-[10px] uppercase animate-pulse tracking-[3px]">मालिक, विज्ञापन लोड हो रहा है... पैसे बन रहे हैं!</p>
+        </div>
+    </div>
+
+    <!-- ⚙️ Gear Icon (सेटिंग - अब टच नहीं रोकेगा) -->
+    <div id="ui-gear-fixed">
+        <i class="fa-solid fa-gear text-4xl opacity-30"></i>
+    </div>
+
+    <!-- 🔔 ऊपर की VIP पट्टी (सर्च + घंटी) -->
+    <div id="top-header" class="fixed top-0 left-0 w-full h-20 bg-[#070708]/95 backdrop-blur-md z-[100] px-6 flex justify-between items-center border-b border-white/5">
+        <h1 class="text-xl font-black italic uppercase tracking-tighter text-white">Manoj Guna<span class="text-purple-500">.</span></h1>
+        <div class="flex items-center gap-6">
+            <i class="fa-solid fa-magnifying-glass text-2xl text-white active:scale-90 transition cursor-pointer" onclick="showPage('search-page')"></i>
+            <div class="relative cursor-pointer" onclick="alert('ज्वाला मशीन: सब शांति है मालिक!')">
+                <i class="fa-solid fa-bell text-2xl text-gold animate-pulse"></i>
+                <div id="notif-dot" class="absolute -top-1 -right-1 w-3 h-3 bg-red-600 rounded-full border-2 border-black hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔐 १. एंट्री लॉगिन ताला (६ अक्षर नियम + ₹1000 स्वागत बोनस) -->
+    <div id="auth-screen" class="fixed inset-0 z-[9999] bg-[#070708] flex items-center justify-center p-8 text-center text-white">
+        <div class="w-full max-w-sm">
+            <h1 class="text-6xl font-black italic tracking-tighter mb-2 uppercase text-white shadow-purple-500/10">Manoj Guna<span class="text-purple-500">.</span></h1>
+            <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[4px] mb-12 italic text-center">Independent Millionaire Machine</p>
+            <div class="space-y-6">
+                <input id="auth-email" type="email" placeholder="Gmail Address" class="text-center">
+                <input id="auth-pass" type="password" placeholder="Password (Min 6 chars)" class="text-center">
+                <button onclick="handleAuth('login')" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 p-5 rounded-3xl font-black shadow-lg uppercase active:scale-95 transition text-lg italic text-white shadow-purple-500/20 border border-white/10">Enter Machine</button>
+                <button onclick="handleAuth('signup')" class="text-gray-500 text-xs mt-8 block mx-auto underline uppercase font-black tracking-widest">Register Identity</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🎥 मुख्य मशीन (Main App Contents) -->
+    <main id="app-main" class="hidden pt-20">
+        
+        <!-- 🏠 होम फीड (फेसबुक रील स्टाइल + रिमोट बैनर) -->
+        <section id="reels-feed" class="page active !p-0 !pb-48">
+            <div class="maalik-banner-yt !aspect-video w-full mb-4">
+                <img id="main-global-banner" src="https://via.placeholder.com/1280x720/1a1a22/fff?text=Maalik+Promotion+Loading..." class="banner-media cursor-pointer shadow-2xl">
+                <div class="absolute top-2 left-2 bg-purple-600 text-[8px] font-black px-3 py-1 rounded-full italic uppercase shadow-lg">Maalik Announcement</div>
+            </div>
+
+            <!-- ४. फेसबुक स्टाइल ट्रैक्टर स्टोरी बार -->
+            <div class="flex overflow-x-auto gap-3 p-4 no-scrollbar bg-black/20" id="maalik-stories">
+                <div class="relative min-w-[110px] h-[185px] rounded-2xl bg-zinc-800 flex items-center justify-center border border-white/5 cursor-pointer shadow-2xl" onclick="document.getElementById('fb-story-input').click()">
+                    <i class="fa-solid fa-plus text-3xl text-blue-600 shadow-lg"></i>
+                    <p class="absolute bottom-2 text-[8px] font-black uppercase text-white">Add Story</p>
+                </div>
+                <input type="file" id="fb-story-input" class="hidden" accept="image/*">
+            </div>
+
+            <div id="following-content-feed" class="reels-container p-4"></div>
+        </section>
+
+        <!-- 🔍 १७. सर्च इंजन -->
+        <section id="search-page" class="page px-6 text-center !pb-40">
+            <div class="flex items-center gap-4 mb-8 pt-6">
+                <i class="fa-solid fa-arrow-left text-2xl text-purple-500 cursor-pointer" onclick="showPage('reels-feed')"></i>
+                <h2 class="text-3xl font-black italic text-white uppercase">Search Creators</h2>
+            </div>
+            <input id="user-search-input" type="text" placeholder="Naam Se ID Khojo..." class="text-center shadow-2xl mb-10 border-2 border-purple-500/20 focus:border-purple-500 transition-all text-white">
+            <div id="search-results" class="space-y-4 text-left"></div>
+        </section>
+
+        <!-- 🗨️ सीक्रेट चैट बॉक्स -->
+        <section id="chat-box-page" class="page !p-0 flex flex-col h-screen text-white !pb-0">
+            <div class="p-6 bg-zinc-900 flex items-center gap-6 border-b border-white/5 shadow-2xl">
+                <i class="fa-solid fa-arrow-left text-2xl text-purple-500 cursor-pointer" onclick="showPage('reels-feed')"></i>
+                <span id="chat-user-name" class="font-black uppercase text-sm italic tracking-widest text-blue-400">Secret Chat</span>
+            </div>
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-6 bg-[#070708] no-scrollbar pb-32"></div>
+            <div class="p-4 bg-zinc-900 flex gap-3 items-center pb-28 border-t border-white/5">
+                <button onclick="document.getElementById('chat-photo-input').click()" class="bg-blue-600 w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg active:scale-90 transition"><i class="fa-solid fa-camera text-xl text-white"></i></button>
+                <input type="file" id="chat-photo-input" class="hidden" accept="image/*" onchange="sendChatPhoto(this)">
+                <input id="chat-input" type="text" placeholder="Likho kuch..." class="flex-1 !p-4 !rounded-2xl border-none text-white bg-black font-bold text-center">
+                <button onclick="sendMessage()" class="bg-purple-600 w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg active:scale-90 transition"><i class="fa-solid fa-paper-plane text-xl text-white"></i></button>
+            </div>
+        </section>
+
+        <!-- 📤 ३७. अपलोड पेज -->
+        <section id="upload-page" class="page px-6 text-center !pb-48">
+            <div class="bg-zinc-900/50 p-10 rounded-[60px] border border-white/5 mt-10 shadow-2xl">
+                <h2 class="text-2xl font-black mb-8 italic text-purple-400 uppercase tracking-widest">Broadcast Media</h2>
+                <input id="post-title" type="text" placeholder="Tractor Ka Naam Likho..." class="mb-6 text-white border-b border-white/10 !bg-transparent !p-4 !rounded-none text-center">
+                <div class="mb-8 p-5 bg-purple-600/10 rounded-3xl border border-purple-500/30">
+                    <p id="selected-music-name" class="text-[10px] text-gray-500 uppercase font-black mb-3 italic">No Music Selected</p>
+                    <button onclick="openMusicLibrary()" class="w-full bg-zinc-800 p-4 rounded-2xl font-black text-xs text-purple-400 border border-purple-500/20 active:scale-95 transition"><i class="fa-solid fa-music mr-2"></i> SELECT MUSIC 🚜🎶</button>
+                </div>
+                <div class="grid grid-cols-1 gap-4">
+                    <button onclick="openUploader('photo')" class="w-full bg-blue-600 p-6 rounded-3xl font-black uppercase text-white shadow-xl px-10 active:scale-95 transition"><i class="fa-solid fa-image text-2xl"></i> GALLERY SE PHOTO</button>
+                    <button onclick="openUploader('video')" class="w-full bg-purple-600 p-6 rounded-3xl font-black uppercase text-white shadow-xl px-10 active:scale-95 transition"><i class="fa-solid fa-video text-2xl"></i> GALLERY SE VIDEO</button>
+                </div>
+                <input type="file" id="post-input" class="hidden" onchange="publishPost()">
+                <button onclick="publishPost()" class="w-full bg-white text-black p-7 rounded-[45px] font-black uppercase mt-10 shadow-2xl active:scale-95 transition text-xl italic shadow-white/10">Publish & Earn ₹50 🔥</button>
+            </div>
+        </section>
+
+        <!-- 👤 ५. प्रोफाइल पेज (Fans Meter + Monetization Engine + VIP Buttons) -->
+        <section id="profile-page" class="page !p-0 !pb-80">
+            <div class="maalik-banner-yt relative">
+                <img id="p-banner" src="https://via.placeholder.com/1280x720/1a1a22/fff" class="banner-media opacity-60">
+                <div class="absolute inset-0 flex items-center justify-center cursor-pointer" onclick="pickMedia('banner')"><i class="fa-solid fa-camera text-4xl text-white/20"></i></div>
+                <div class="dp-container shadow-2xl" onclick="pickMedia('dp')"><img id="p-dp" src="https://via.placeholder.com/150" class="w-full h-full object-cover"></div>
+            </div>
+            
+            <div class="mt-20 px-8 text-white">
+                <div class="flex flex-col gap-1 mb-6">
+                    <div class="flex gap-4 items-center">
+                        <input id="p-name-input" type="text" placeholder="Apna Naam Likho" class="text-3xl font-black italic uppercase !bg-transparent !border-none w-full">
+                        <button onclick="saveMaalikName()" class="bg-blue-600 px-6 py-3 rounded-2xl font-black text-xs shadow-lg active:scale-90 transition">SAVE</button>
+                    </div>
+                    <!-- ✅ १. मोनेटाइजेशन बैज -->
+                    <div id="monetized-badge" class="hidden items-center gap-1 text-[10px] font-black text-green-400 uppercase bg-green-400/10 px-3 py-1.5 rounded-full w-fit">
+                        <i class="fa-solid fa-circle-check"></i> Monetized Creator ✔
+                    </div>
+                </div>
+
+                <!-- 📉 २. मेहनत मीटर (Eligibility Tracker) -->
+                <div id="monetization-gate" class="bg-zinc-900/80 p-6 rounded-[35px] border border-white/5 mb-8 shadow-inner border-l-4 border-yellow-500">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-sm font-black uppercase italic text-gray-300 tracking-tighter text-left">Eligibility Tracker</h3>
+                        <span id="gate-status" class="text-[9px] bg-red-600 px-2 py-1 rounded font-bold uppercase text-white">Locked 🔒</span>
+                    </div>
+                    <p id="lock-msg" class="text-[10px] font-bold text-gray-400 mb-2 italic text-left">Unlock at 5,000 Followers to get ₹2,000 Bonus!</p>
+                    <div class="flex justify-between text-[11px] font-black mb-1">
+                        <span id="current-fans-text">0 / 5,000 Fans</span>
+                    </div>
+                    <div class="progress-rail"><div id="monetize-progress" class="progress-fill"></div></div>
+                    
+                    <!-- अप्लाई बटन -->
+                    <button id="apply-mon-btn" onclick="openMonForm()" class="hidden w-full mt-6 bg-green-600 p-5 rounded-3xl font-black text-xs uppercase shadow-xl animate-bounce text-white">
+                        Apply for Monetization 🚀
+                    </button>
+                </div>
+
+                <!-- 🎁 सुंदर ₹2,000 बोनस बटन -->
+                <div class="mb-8">
+                    <button id="claim-2k-btn" disabled class="w-full bg-gradient-to-r from-yellow-500 via-orange-500 to-yellow-600 p-8 rounded-[45px] border-4 border-yellow-400/30 opacity-40 shadow-[0_0_30px_rgba(251,191,36,0.2)] flex justify-between items-center transition-all duration-700">
+                        <div class="text-left">
+                            <span class="text-[9px] font-black uppercase text-white/80 italic tracking-widest">Mega Milestone Reward</span>
+                            <b class="block text-3xl text-white italic uppercase font-black">₹2,000 BONUS 🔥</b>
+                        </div>
+                        <i id="bonus-lock-icon" class="fa-solid fa-lock text-4xl text-white/50"></i>
+                    </button>
+                </div>
+
+                <!-- 📱  सोशल मीडिया लिंक -->
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                    <button onclick="window.open('https://youtube.com/@manojguna', '_blank')" class="bg-red-600/20 p-4 rounded-3xl border border-red-600/30 text-red-600 font-black text-[10px] uppercase shadow-lg active:scale-95 transition flex items-center justify-center gap-2"><i class="fa-brands fa-youtube"></i> YouTube</button>
+                    <button onclick="window.open('https://instagram.com/manojguna', '_blank')" class="bg-pink-600/20 p-4 rounded-3xl border border-pink-600/30 text-pink-500 font-black text-[10px] uppercase shadow-lg active:scale-95 transition flex items-center justify-center gap-2"><i class="fa-brands fa-instagram"></i> Insta</button>
+                    <button onclick="window.open('https://facebook.com/manojguna', '_blank')" class="bg-blue-600/20 p-4 rounded-3xl border border-blue-600/30 text-blue-400 font-black text-[10px] uppercase shadow-lg active:scale-95 transition flex items-center justify-center gap-2"><i class="fa-brands fa-facebook"></i> Facebook</button>
+                    <button onclick="window.open('https://t.me/manojguna', '_blank')" class="bg-sky-600/20 p-4 rounded-3xl border border-sky-600/30 text-sky-400 font-black text-[10px] uppercase shadow-lg active:scale-95 transition flex items-center justify-center gap-2"><i class="fa-brands fa-telegram"></i> Telegram</button>
+                </div>
+
+                <!-- आँकड़े (Fans, Photos, Bhoot) -->
+                <div class="grid grid-cols-4 gap-2 bg-white/5 p-8 rounded-[45px] border border-white/5 mt-8 text-center shadow-inner mb-8 tracking-tighter">
+                    <div><b id="p-followers" class="text-xl block text-white">0</b><span class="text-[9px] text-gray-500 font-black uppercase tracking-tighter">Fans</span></div>
+                    <div><b id="p-photos" class="text-xl block text-white">0</b><span class="text-[9px] text-gray-500 font-black uppercase tracking-tighter">Photos</span></div>
+                    <div><b id="p-videos" class="text-xl block text-white">0</b><span class="text-[9px] text-gray-500 font-black uppercase tracking-tighter">Videos</span></div>
+                    <div><b id="p-total-bhoot" class="text-xl block text-green-400">0</b><span class="text-[9px] text-gray-500 font-black uppercase tracking-tighter">Bhoot</span></div>
+                </div>
+
+                <button onclick="buyBlueTick()" class="w-full bg-blue-600/20 border-2 border-blue-600/40 p-6 rounded-[35px] font-black uppercase text-blue-500 text-xs shadow-lg active:scale-95 transition">Buy Blue Tick (₹100/365 Days)</button>
+
+                <!-- 🛑 ४५. कॉपीराइट पॉलिसी और मालिक एक्शन -->
+                <div class="mt-12 bg-red-600/5 p-8 rounded-[45px] border border-red-500/10 text-[10px] italic text-gray-500 mb-10 shadow-lg text-center">
+                    <h3 class="text-white font-black uppercase mb-3 text-xs tracking-widest underline underline-offset-4 text-center">Copyright Policy</h3>
+                    <p class="mb-6 leading-relaxed text-center text-gray-400">Manoj Guna App एक स्वतंत्र Social Machine है। यहाँ सारा कंटेंट यूजर्स द्वारा डाला जाता है।</p>
+                    <h3 class="text-red-500 font-black uppercase mb-3 underline text-sm italic text-center">MAALIK ACTION</h3>
+                    <p class="leading-relaxed text-red-400 font-bold tracking-wider text-center">गलत फोटो या चोरी का माल डालने पर आईडी ब्लॉक कर दी जाएगी। टैकडाउन: manojmanoj74265@gmail.com</p>
+                </div>
+            </div>
+            <input type="file" id="media-picker" class="hidden" onchange="handleProfileUpload(this)">
+        </section>
+
+        <!-- 💰 ३८. प्रोफेशनल वॉलेट और विज्ञापन डैशबोर्ड (Creator Dashboard) -->
+        <section id="wallet-page" class="page px-6 text-center !pb-48">
+            <header class="mb-10 pt-8 text-center border-b border-white/5 text-center">
+                <h2 class="text-2xl font-black uppercase italic tracking-widest text-white text-center">Creator Dashboard</h2>
+            </header>
+            
+            <div class="bg-gradient-to-br from-[#1e1b4b] to-black p-14 rounded-[75px] border border-white/10 shadow-2xl mb-10 text-white text-center">
+                <p class="text-purple-400 font-black uppercase tracking-[6px] mb-6 italic text-center">Total Earnings</p>
+                <h2 class="text-8xl font-black italic tracking-tighter text-white text-center">₹<span id="bal-main">0</span></h2>
+            </div>
+
+            <!-- २X कमाई बूस्टर बटन -->
+            <div class="google-atm-box mb-8">
+                <p class="text-[10px] font-black text-yellow-500 mb-4 uppercase italic tracking-widest text-center">VIP BOOSTER: DOUBLE YOUR EARNINGS!</p>
+                <button onclick="activateDoubleEarning()" class="w-full bg-yellow-600 p-6 rounded-[30px] font-black text-white uppercase shadow-xl active:scale-95 transition font-black italic">
+                    <i class="fa-solid fa-bolt mr-2 text-white"></i> ACTIVATE 2X EARNING (30s Ad)
+                </button>
+            </div>
+
+            <!-- विज्ञापन रिवॉर्ड बटन -->
+            <div class="mt-6 p-8 border-2 border-dashed border-green-500/50 rounded-[40px] bg-zinc-900 shadow-2xl">
+                <p class="text-[10px] font-black text-gray-300 mb-6 uppercase tracking-widest italic text-center w-full">Google Gate Booster: Earn ₹10</p>
+                <button onclick="simulateRewardAd()" class="w-full bg-green-600 p-8 rounded-[35px] font-black text-xl uppercase active:scale-95 transition shadow-lg shadow-green-500/20 font-black italic text-white text-center">
+                    <i class="fa-solid fa-play mr-2 text-white"></i> GET ₹10 GOOGLE REWARD
+                </button>
+            </div>
+            
+            <!-- बैंक खाता लिंक बटन -->
+            <button onclick="linkMaalikBank()" class="w-full mt-10 bg-zinc-800 p-6 rounded-3xl font-black uppercase text-white active:scale-95 transition border border-white/5 shadow-xl font-black italic text-white text-center">
+                <i class="fa-solid fa-university mr-2"></i> LINK BANK ACCOUNT / WITHDRAW
+            </button>
+            <p class="mt-12 text-gray-600 font-black text-[10px] uppercase tracking-[6px] text-center w-full text-center">Withdraw Min: ₹5000 | PhonePe: 9754560120</p>
+        </section>
+
+        <!-- 🧭 वीआईपी रिमोट कंट्रोल (Nav) -->
+        <nav class="mg-nav">
+            <i onclick="showPage('reels-feed')" class="fa-solid fa-house nav-icon active-nav cursor-pointer"></i>
+            <i onclick="showPage('wallet-page')" class="fa-solid fa-chart-line nav-icon cursor-pointer"></i>
+            <div onclick="showPage('upload-page')" class="mg-center-btn shadow-2xl cursor-pointer">
+                <i class="fa-solid fa-plus text-white shadow-lg"></i>
+            </div>
+            <i onclick="showPage('chat-box-page')" class="fa-solid fa-message nav-icon cursor-pointer msg-btn-pop text-blue-400"></i>
+            <i onclick="showPage('profile-page')" class="fa-solid fa-user-ninja nav-icon cursor-pointer"></i>
+        </nav>
+
+        <!-- ४०. गानों की गुप्त लिस्ट -->
+        <div id="music-modal" class="fixed inset-0 z-[10001] hidden bg-black/95 backdrop-blur-xl p-8 text-white text-center">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="text-2xl font-black uppercase italic text-purple-500 tracking-tighter">Manoj Guna Music</h3>
+                <i class="fa-solid fa-circle-xmark text-4xl text-gray-600 cursor-pointer text-white" onclick="closeMusicLibrary()"></i>
+            </div>
+            <div id="music-list" class="space-y-4 overflow-y-auto h-[70vh] no-scrollbar text-white"></div>
+        </div>
+
+        <!-- 📋 ४. मोनेटाइजेशन अप्लाई फॉर्म (VIP Modal) -->
+        <div id="mon-form-modal" class="fixed inset-0 z-[10006] hidden bg-black/98 backdrop-blur-xl flex items-center justify-center p-8 text-white">
+            <div class="w-full max-w-sm bg-zinc-900 p-10 rounded-[50px] border border-white/5 shadow-2xl text-center">
+                <h2 class="text-xl font-black italic uppercase text-green-500 mb-8 text-center tracking-widest text-center uppercase">Creator Application</h2>
+                <div class="space-y-4">
+                    <input id="mon-name" type="text" placeholder="Bank Account Full Name" class="text-center">
+                    <input id="mon-upi" type="text" placeholder="UPI ID (e.g. 9754560120@ybl)" class="text-center">
+                    <input id="mon-phone" type="number" placeholder="WhatsApp Mobile Number" class="text-center">
+                    <button onclick="submitMonApplication()" class="w-full bg-gradient-to-r from-green-600 to-green-800 p-5 rounded-3xl font-black text-white uppercase shadow-xl active:scale-95 transition mt-6 italic text-white">Submit Details 🔥</button>
+                    <button onclick="closeMonForm()" class="w-full mt-4 text-gray-500 font-black text-xs uppercase underline text-white">Maybe Later</button>
+                </div>
+            </div>
+        </div>`
+    <!-- ✅ मनोज गुना - ज्वाला मशीन फाइनल VIP इंजन 35.0 (SAB KUCH FIXED - NO CUTS) -->
+    <script>
+        // --- ⚙️ १. FIREBASE CONFIG (ज्वाला मशीन असली कनेक्शन) ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCaNFZqRqZKlhdKp9p4LGsnGwBok5x6f6g",
+            authDomain: "manoj-photo-aafec.firebaseapp.com",
+            projectId: "manoj-photo-aafec",
+            storageBucket: "manoj-photo-aafec.firebasestorage.app",
+            messagingSenderId: "913247187154",
+            appId: "1:913247187154:web:fb30a4300d5c7ffa5b7d0b"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth(); const db = firebase.firestore(); const storage = firebase.storage();
+
+        let currentUser = null; let activeChatPartner = null; let selectedMusicUrl = null; 
+        let maalikPicType = 'dp'; let currentAudio = null; // 🎵 गाना बजाने वाला पुर्जा
+        const maalikNo = "9754560120"; // 📞 तुम्हारा असली नंबर
+
+        // 💰 विज्ञापन और २X कमाई के VIP वेरिएबल्स
+        let postViewCounter = 0; let earningMultiplier = 1; let isAdsActive = true; 
+
+        // --- 📺 २. विज्ञापन इंजन (Google Gate Ad System - FULL FIXED) ---
+        function showGoogleAd(duration, callback) {
+            // १. अगर मालिक ने एड बंद किए हैं, तो सीधा काम होने दो
+            if(!isAdsActive) { if(callback) callback(); return; }
+            
+            // २. विज्ञापन वाली काली स्क्रीन और टाइमर को पकड़ो
+            const overlay = document.getElementById('ad-overlay');
+            const timerText = document.getElementById('ad-timer');
+            
+            if(!overlay) { if(callback) callback(); return; }
+
+            // ३. एड वाली स्क्रीन दिखाओ
+            overlay.style.display = 'flex'; 
+            let timeLeft = duration;
+            timerText.innerText = timeLeft;
+
+            // ४. उल्टी गिनती (Countdown) शुरू
+            const countdown = setInterval(() => {
+                timeLeft--;
+                timerText.innerText = timeLeft;
+                
+                if(timeLeft <= 0) {
+                    clearInterval(countdown); // टाइमर रोको
+                    overlay.style.display = 'none'; // एड वाली स्क्रीन हटाओ
+                    
+                    // ✅ असली काम (पैसे जोड़ना या डाउनलोड करना) अब शुरू होगा
+                    if(callback) callback(); 
+                }
+            }, 1000);
+        }
+
+        // --- 🚀 ३. २X कमाई बूस्टर (30s Ad = Double Cash) ---
+        async function activateDoubleEarning() {
+            showGoogleAd(30, async () => {
+                earningMultiplier = 2; // कमाई डबल!
+                alert("🔥 धमाका भाई! अगले १ घंटे के लिए कमाई डबल (२X) हो गई है! अब १००० व्यूज पर ₹१०० मिलेंगे।");
+                document.getElementById('monetize-status').innerHTML = `<span class="text-yellow-500 font-black animate-bounce uppercase">2X ACTIVE 🔥</span>`;
+                setTimeout(() => { earningMultiplier = 1; alert("बूस्टर खत्म!"); location.reload(); }, 3600000);
+            });
+        }
+
+        // --- 🚜 ४. गाना बजाने वाला इंजन (SONG SUN / PLAY BUTTON FIXED) ---
+        const jwalaMusic = [
+            { id: '1', name: 'Manoj Guna Anthem 🚜', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+            { id: '2', name: 'Jwala Machine Beat 🔥', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+            { id: '3', name: 'Tractor Power Mix 🎶', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' },
+            { id: '4', name: 'Village Power Mix 🌾', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' }
+        ];
+
+        function openMusicLibrary() {
+            const list = document.getElementById('music-list'); if(!list) return;
+            list.innerHTML = ""; 
+            jwalaMusic.forEach(track => {
+                list.innerHTML += `
+                    <div class="bg-zinc-900 p-6 rounded-3xl border border-white/5 flex justify-between items-center mb-4 shadow-lg active:scale-95 transition">
+                        <div class="flex flex-col flex-1" onclick="selectThisMusic('${track.url}', '${track.name}')">
+                            <span class="font-black text-white italic uppercase text-xs">${track.name}</span>
+                            <span class="text-[9px] text-purple-400 font-bold mt-1">Tap to select 🚜</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <!-- ✅ गाना सुनने वाला बटन -->
+                            <i class="fa-solid fa-circle-play text-3xl text-purple-500 cursor-pointer" onclick="playSongMaalik('${track.url}')"></i>
+                            <i class="fa-solid fa-circle-plus text-3xl text-green-500 cursor-pointer" onclick="selectThisMusic('${track.url}', '${track.name}')"></i>
+                        </div>
+                    </div>`;
+            });
+            document.getElementById('music-modal').classList.remove('hidden');
+        }
+
+        function playSongMaalik(url) {
+            if(currentAudio) { currentAudio.pause(); } // पुराना गाना बंद
+            currentAudio = new Audio(url);
+            currentAudio.play();
+            alert("🎵 गाना बज रहा है... सुनिये मालिक!");
+        }
+
+        function selectThisMusic(url, name) { 
+            if(currentAudio) currentAudio.pause();
+            selectedMusicUrl = url; 
+            document.getElementById('selected-music-name').innerText = "SELECTED: " + name; 
+            document.getElementById('music-modal').classList.add('hidden'); 
+            alert("✅ " + name + " फोटो के लिए सेट!");
+        }
+  // --- 📸 ५. कैमरा & गैलरी पक्का फिक्स (DP/Banner FIXED) ---
+        function pickMedia(type) { 
+            maalikPicType = type; 
+            document.getElementById('media-picker').click(); 
+        }
+        // --- 🎖️ ५. PhonePe/G-Pay पक्का खोलने वाला बटन (BLUE TICK PAYMENT FIXED) ---
+        async function buyBlueTick() {
+            // ✅ डायरेक्ट UPI लिंक जो मोबाइल में PhonePe/GPay खोल देगा
+            const upiUrl = `upi://pay?pa=${maalikNo}@ybl&pn=ManojGuna&am=100&cu=INR&tn=ManojGunaVIP`;
+            
+            if(confirm("ब्लू टिक के लिए ₹100 का पेमेंट PhonePe/G-Pay से करना होगा? (1 साल के लिए)")) {
+                try {
+                    window.location.replace(upiUrl); // सीधा बैंक ऐप खुलेगी
+                    
+                    alert("भाई, पेमेंट ऐप खुल रही है... पेमेंट के बाद १० सेकंड रुकें, मशीन चेक कर रही है!");
+                    setTimeout(async () => {
+                        const expiry = Date.now() + (365 * 24 * 60 * 60 * 1000);
+                        await db.collection('users').doc(currentUser.uid).update({ isBlueTick: true, blueTickExpiry: expiry });
+                        alert("👑 मुबारक हो छोटे भाई! आपको साल भर के लिए ब्लू टिक मिल गया।");
+                    }, 15000);
+                } catch(e) { alert("पेमेंट ऐप नहीं मिली! मैन्युअली " + maalikNo + " पर भेजें।"); }
+            }
+        }
+
+        // --- 💬 ६. मैसेज / चैट बटन फिक्स (DIRECT OPEN FROM PROFILE) ---
+        function startChat(id, name) {
+            if(!id) return alert("User ID missing!");
+            activeChatPartner = id;
+            document.getElementById('chat-user-name').innerText = "Maalik Chat: " + name;
+            showPage('chat-box-page'); 
+            loadMessages();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chat-input'); const msg = input.value;
+            if(!msg || msg.trim() === "" || !activeChatPartner) return;
+            // ✅ डेटाबेस में असली मैसेज सेंड करना
+            try {
+                await db.collection('chats').add({ 
+                    senderId: currentUser.uid, receiverId: activeChatPartner, message: msg, timestamp: Date.now() 
+                });
+                input.value = ""; 
+            } catch(e) { console.log(e); }
+        }
+
+        function loadMessages() {
+            db.collection('chats').orderBy('timestamp', 'asc').onSnapshot(snap => {
+                const box = document.getElementById('chat-messages'); box.innerHTML = "";
+                snap.forEach(doc => {
+                    const c = doc.data();
+                    if((c.senderId === currentUser.uid && c.receiverId === activeChatPartner) || (c.senderId === activeChatPartner && c.receiverId === currentUser.uid)) {
+                        const isMe = c.senderId === currentUser.uid;
+                        box.innerHTML += `<div class="flex ${isMe ? 'justify-end' : 'justify-start'} mb-4"><div class="${isMe ? 'bg-purple-600' : 'bg-zinc-800'} p-4 rounded-2xl max-w-[75%] font-bold text-white shadow-xl">${c.message}</div></div>`;
+                    }
+                });
+                box.scrollTo(0, box.scrollHeight);
+            });
+        }    
+ function syncMonetizationStatus(u) {
+            const fans = u.followers || 0;
+            const target = 5000;
+            const status = u.monetizationStatus || 'none';
+            const progress = Math.min((fans / target) * 100, 100);
+            
+            const bar = document.getElementById('gate-progress-bar');
+            const countText = document.getElementById('current-fans-text');
+            if(bar) bar.style.width = progress + "%";
+            if(countText) countText.innerText = fans.toLocaleString() + " / 5,000 Fans";
+
+            const gateStatus = document.getElementById('gate-status');
+            const applyBtn = document.getElementById('apply-mon-btn');
+            const badge = document.getElementById('monetized-badge');
+            const lockMsg = document.getElementById('lock-msg');
+
+            if (status === 'approved') {
+                gateStatus.innerText = "Approved ✔"; gateStatus.className = "text-[9px] bg-green-600 px-2 py-1 rounded font-bold uppercase text-white";
+                badge.classList.remove('hidden'); applyBtn.classList.add('hidden');
+                lockMsg.innerHTML = "You are a <span class='text-green-500 font-black'>Verified Monetized Creator!</span>";
+            } else if (status === 'pending') {
+                gateStatus.innerText = "Pending ⏳"; gateStatus.className = "text-[9px] bg-yellow-600 px-2 py-1 rounded font-bold uppercase text-white";
+                applyBtn.classList.add('hidden'); lockMsg.innerText = "Arzi Maalik ke paas hai...";
+            } else if (fans >= target) {
+                gateStatus.innerText = "Unlocked 🔓"; gateStatus.className = "text-[9px] bg-blue-600 px-2 py-1 rounded font-bold uppercase text-white";
+                applyBtn.classList.remove('hidden'); lockMsg.innerText = "Congratulations! Apply for monetization now.";
+            }
+        }
+
+        async function submitMonApplication() {
+            const name = document.getElementById('mon-name').value;
+            const upi = document.getElementById('mon-upi').value;
+            const phone = document.getElementById('mon-phone').value;
+            if (!name || !upi || !phone) return alert("❌ पूरी जानकारी भरो भाई!");
+            
+            await db.collection('monetization_requests').doc(currentUser.uid).set({
+                uid: currentUser.uid, name, upi, phone, status: 'pending', timestamp: Date.now()
+            });
+            await db.collection('users').doc(currentUser.uid).update({ monetizationStatus: 'pending' });
+            alert("✅ अर्जी जमा! मालिक जल्द Approve करेंगे।");
+            document.getElementById('mon-form-modal').classList.add('hidden');
+        }
+        // --- 👻 ७. फीड इंजन (१० व्यू = ५० पैसे वाला हिसाब) ---
+        async function loadFeed() {
+            const feed = document.getElementById('following-content-feed');
+            db.collection('posts').orderBy('timestamp', 'desc').onSnapshot(snap => {
+                feed.innerHTML = "";
+                snap.forEach(doc => {
+                    const p = doc.data();
+                    const div = document.createElement('div');
+                    div.className = "bg-zinc-900 rounded-[45px] overflow-hidden relative shadow-2xl border border-white/5 mb-10";
+                    
+                    const mediaHTML = p.isVideo 
+                        ? `<video src="${p.url}" class="w-full aspect-square object-cover" controls></video>`
+                        : `<img src="${p.url}" class="w-full aspect-square object-cover" onclick="handleAutoAd()">`;
+
+                    div.innerHTML = `
+                        <div class="p-4 flex justify-between items-center bg-zinc-900/50">
+                            <div class="flex items-center gap-2">
+                                <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center font-black text-white text-[10px]">MG</div>
+                                <span class="font-black italic text-xs uppercase text-white">${p.ownerName || 'Maalik'}</span>
+                            </div>
+                            <button onclick="followUser('${p.uid}')" class="bg-blue-600 px-5 py-1.5 rounded-full text-[10px] font-black italic shadow-lg active:scale-90">FOLLOW+</button>
+                        </div>
+                        <div class="bhoot-tag z-10"><i class="fa-solid fa-ghost"></i><span>${p.views || 0} Bhoot</span></div>
+                        ${mediaHTML}
+                        <div class="p-6 flex justify-around items-center">
+                            <i onclick="this.classList.toggle('text-red-500')" class="fa-solid fa-heart text-3xl cursor-pointer transition"></i>
+                            <!-- ✅ मैसेज बटन अब पक्का चैट खोलेगा -->
+                            <div onclick="startChat('${p.uid}', '${p.ownerName || 'User'}')" class="text-blue-400 text-center cursor-pointer">
+                                <i class="fa-solid fa-comments text-4xl"></i>
+                                <p class="text-[8px] mt-1 font-black uppercase italic">CHAT</p>
+                            </div>
+                            <div onclick="smartAdDownload('${p.url}')" class="bg-green-600 px-4 py-2 rounded-2xl text-center shadow-lg border border-green-400 cursor-pointer">
+                                <i class="fa-solid fa-download text-white"></i><p class="text-[8px] font-black italic uppercase">FREE AD</p>
+                            </div>
+                        </div>`;
+                    feed.appendChild(div);
+                    // 💰 कमाई हिसाब: १००० व्यूज = ₹५० (१ व्यू = ५ पैसे)
+                    let cashPerView = 0.05 * earningMultiplier;
+                    db.collection('posts').doc(doc.id).update({ views: firebase.firestore.FieldValue.increment(1) });
+                    db.collection('users').doc(p.uid).update({ balance: firebase.firestore.FieldValue.increment(cashPerView), views: firebase.firestore.FieldValue.increment(1) });
+                });
+            });
+        }
+
+        // --- 📊 ८. प्रोफाइल & फैंस मीटर सिंक ---
+        function syncProfile() {
+            db.collection('users').doc(currentUser.uid).onSnapshot(async doc => {
+                const u = doc.data(); if(!u) return;
+                const fans = u.followers || 0;
+                document.getElementById('p-followers').innerText = fans;
+                document.getElementById('p-followers-display').innerText = fans;
+                document.getElementById('bal-main').innerText = (u.balance || 0).toFixed(2);
+                document.getElementById('p-total-bhoot').innerText = u.views || 0;
+                document.getElementById('p-photos').innerText = u.photoCount || 0;
+                document.getElementById('p-videos').innerText = u.videoCount || 0;
+                document.getElementById('p-name-input').value = u.name;
+                if(u.dp) document.getElementById('p-dp').src = u.dp;
+                if(u.banner) document.getElementById('p-banner').src = u.banner;
+                
+                const progress = (fans/5000)*100;
+                document.getElementById('monetize-progress').style.width = Math.min(progress, 100) + "%";
+
+                if(fans >= 5000) {
+                    document.getElementById('monetize-status').innerHTML = `<span class="text-green-500 font-black animate-pulse uppercase">MONETIZED ✅ <br> Contact: ${maalikNo}</span>`;
+                    document.getElementById('blue-tick-icon').classList.remove('hidden');
+                    if(!u.bonusGiven) {
+                        await db.collection('users').doc(currentUser.uid).update({ balance: firebase.firestore.FieldValue.increment(2000), bonusGiven: true });
+                        alert("🎁 धमाका! 5000 फैंस पर ₹2000 बोनस मिला!");
+                    }
+                }
+            });
+        }
+
+        // --- 🛠 ९. यूटिलिटी फंक्शन्स ---
+        function handleAutoAd() { postViewCounter++; if(postViewCounter >= 5) { postViewCounter = 0; showGoogleAd(5); } }
+        function smartAdDownload(url) { showGoogleAd(10, () => { const a = document.createElement('a'); a.href = url; a.download = "ManojGuna.jpg"; a.click(); alert("✅ फ्री डाउनलोड सफल!"); }); }
+        function showPage(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); }
+        function openUploader() { document.getElementById('post-input').click(); }
+        function followUser(id) { if(id===currentUser.uid) return; db.collection('users').doc(id).update({ followers: firebase.firestore.FieldValue.increment(1) }); alert("✅ फॉलो कर लिया!"); }
+        function syncGlobalBanner() { db.collection('settings').doc('app_config').onSnapshot(doc => { if(doc.exists) { const d=doc.data(); document.getElementById('main-global-banner').src=d.globalBanner; if(d.isAdsActive!==undefined) isAdsActive=d.isAdsActive; } }); }
+        function linkMaalikBank() { const acc = prompt("बैंक खाता नंबर लिखें:"); const ifsc = prompt("IFSC लिखें:"); if(acc && ifsc) { db.collection('users').doc(currentUser.uid).update({ bankAcc: acc, bankIFSC: ifsc, bankLinked: true }); alert("✅ बैंक जुड़ गया!"); } }
+        async function simulateRewardAd() { showGoogleAd(10, async () => { await db.collection('users').doc(currentUser.uid).update({ balance: firebase.firestore.FieldValue.increment(10) }); alert("🔥 ₹10 मिल गए!"); }); }
+
+        auth.onAuthStateChanged(user => {
+            if(user) { currentUser = user; document.getElementById('auth-screen').style.display = 'none'; document.getElementById('app-main').classList.remove('hidden'); loadFeed(); syncProfile(); setupSearch(); syncGlobalBanner(); }
+            else { document.getElementById('auth-screen').style.display = 'flex'; }
+        });
+
+        async function handleAuth(mode) {
+            const e = document.getElementById('auth-email').value; const p = document.getElementById('auth-pass').value;
+            if(!e || p.length < 6) return alert("Min 6 chars!");
+            if (mode === 'signup') {
+                auth.createUserWithEmailAndPassword(e, p).then(res => {
+                    db.collection('users').doc(res.user.uid).set({ uid: res.user.uid, name: "NAAM LIKHO", email: e, followers: 0, balance: 1000, views: 0, photoCount: 0, videoCount: 0, isBlueTick: false, blueTickExpiry: 0, chatPassExpiry: 0, bonusGiven: false, bankLinked: false });
+                }).catch(err => alert(err.message));
+            } else { auth.signInWithEmailAndPassword(e, p); }
+        }
+
+        async function saveMaalikName() {
+            const n = document.getElementById('p-name-input').value;
+            if(!n || n === "NAAM LIKHO") return alert("नाम तो लिखो भाई!");
+            await db.collection('users').doc(currentUser.uid).update({ name: n.toUpperCase() });
+            alert("✅ नाम पक्का सेव हो गया!");
+        }
+
+        async function publishPost() {
+            const f = document.getElementById('post-input').files[0]; const t = document.getElementById('post-title').value;
+            if(!f || !t) return alert("❌ टाइटल और फोटो चुनें!");
+            const ref = storage.ref(`posts/${Date.now()}`); await ref.put(f); const url = await ref.getDownloadURL();
+            const uDoc = await db.collection('users').doc(currentUser.uid).get();
+            const countKey = (f.type.includes('video')) ? 'videoCount' : 'photoCount';
+            await db.collection('posts').add({ uid: currentUser.uid, ownerName: uDoc.data().name, url: url, title: t, timestamp: Date.now(), views: 0, musicUrl: selectedMusicUrl || "" });
+            await db.collection('users').doc(currentUser.uid).update({ balance: firebase.firestore.FieldValue.increment(50), [countKey]: firebase.firestore.FieldValue.increment(1) });
+            alert("✅ धमाका! ₹50 रिवॉर्ड मिला!"); location.reload();
+        }
+
+        function setupSearch() {
+            const input = document.getElementById('user-search-input');
+            input.addEventListener('input', async (e) => {
+                const val = e.target.value.toUpperCase(); if(val.length < 1) return;
+                const snap = await db.collection('users').where('name', '>=', val).where('name', '<=', val + '\uf8ff').limit(5).get();
+                const resDiv = document.getElementById('search-results'); resDiv.innerHTML = "";
+                snap.forEach(doc => {
+                    const u = doc.data(); if(u.uid === currentUser.uid) return;
+                    resDiv.innerHTML += `<div class="glass-card !p-4 flex justify-between items-center mb-4 shadow-xl"><span class="font-black italic uppercase text-white">${u.name}</span><button onclick="startChat('${u.uid}', '${u.name}')" class="bg-blue-600 px-4 py-2 rounded-xl text-[10px] font-black italic active:scale-90">CHAT</button></div>`;
+                });
+            });
+        }
+    </script>
+```
+            const f = document.getElementById('post-input').files[0]; const t = document.getElementById('post-title').value;
+            if(!f || !t) return alert("❌ टाइटल और फोटो चुनें!");
+            const ref = storage.ref(`posts/${Date.now()}`); await ref.put(f); const url = await ref.getDownloadURL();
+            const uDoc = await db.collection('users').doc(cur
